@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "isofit"
+version = "0.1.0"
+description = "Tools for interpolating stellar model grids and fitting observations"
+readme = "README.md"
+license = { file = "LICENSE" }
+dependencies = [
+    "astroquery",
+    "emcee",
+    "gaiadr3-zeropoint",
+    "kiauhoku",
+    "numba",
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "tables",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "data: requires local MIST grids in eepgrids/, bcgrids/, syntheticphotometrygrids/",
+    "slow: takes more than ~30 s",
+]
