@@ -269,14 +269,17 @@ class SingleStar(object):
         elo, ehi = b['eep']
         flo, fhi = b['initial_feh']
         frac_local = self.StarModels.local_hole_fraction(self.mcmc_posterior[THETA_NAMES].to_numpy())
+        frac_minor_age = minor_mode_fraction(post['age'].to_numpy())
         flags = {'flag_age_lim': self.age_lim - med['age'] < 0.01 or self.age_lim - age84 < 0.002,
                  'flag_ebv_edge': med['ebv'] < 0.002 or (self.ebv_max is not None and med['ebv'] > 0.95 * self.ebv_max),
                  'flag_eep_edge': med['eep'] < elo + 3. or med['eep'] > ehi - 5.,
                  'flag_feh_edge': med['initial_feh'] < flo + 0.05 or med['initial_feh'] > fhi - 0.05,
                  'flag_mass_edge': abs(med['initial_mass'] - mlo) <= 0.01 * mlo or abs(med['initial_mass'] - mhi) <= 0.01 * mhi,
-                 'flag_local_edge': frac_local > LOCAL_EDGE_FRAC}
+                 'flag_local_edge': frac_local > LOCAL_EDGE_FRAC,
+                 'flag_multimodal': frac_minor_age > MULTIMODAL_FRAC}
         out = {k: [bool(v)] for k, v in flags.items()}
         out['frac_local_edge'] = [float(frac_local)]
+        out['frac_minor_age'] = [float(frac_minor_age)]
         return out
 
 
